@@ -168,6 +168,7 @@
             margin: 0 auto;
             width: 100%;
             position: relative;
+            z-index: 2;
         }
 
         .hidden { display: none !important; }
@@ -2273,6 +2274,158 @@
             transform: scale(0.95);
         }
 
+
+        /* =========================================================
+           PAPILDINĀTAIS SVĒTKU EFEKTU DZINĒJS (KAROGS, ZAĶIS, VAINAGI, TORTES)
+           ========================================================= */
+        #holiday-bg-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Klasikā v11 padarām lielo kartīti viegli caurspīdīgu Valsts svētkos,
+           lai plīvojošais Latvijas karogs spīd cauri arī starp iekšējiem blokiem */
+        body.lv-flag-active[data-skin="classic"] #dashboard-screen.card {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+        body.lv-flag-active[data-skin="classic"].dark-mode #dashboard-screen.card {
+            background: rgba(45, 55, 72, 0.84);
+        }
+
+        /* Lielais plīvojošais Latvijas karogs fonā starp blokiem */
+        .lv-waving-flag-wrap {
+            position: absolute;
+            top: 16%;
+            left: -25vw;
+            width: 150vw;
+            height: 66vh;
+            transform: rotate(-10deg);
+            opacity: 0.34;
+            filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.22));
+            animation: lvFlagBreathe 6.5s ease-in-out infinite alternate;
+        }
+        body[data-skin="speakeasy"] .lv-waving-flag-wrap,
+        body[data-skin="cyber"] .lv-waving-flag-wrap,
+        body[data-skin="f1"] .lv-waving-flag-wrap,
+        body[data-skin="classic"].dark-mode .lv-waving-flag-wrap {
+            opacity: 0.44;
+        }
+        .lv-flag-ribbon-track {
+            width: 200%;
+            height: 100%;
+            display: flex;
+            animation: lvFlagWaveSlide 7.5s linear infinite;
+        }
+        .lv-flag-cloth-sheen {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                102deg,
+                rgba(255, 255, 255, 0.0) 0%,
+                rgba(255, 255, 255, 0.22) 14%,
+                rgba(0, 0, 0, 0.26) 30%,
+                rgba(255, 255, 255, 0.0) 46%
+            );
+            background-size: 260px 100%;
+            mix-blend-mode: soft-light;
+            animation: lvClothRipples 5.2s linear infinite;
+        }
+        @keyframes lvFlagWaveSlide {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes lvFlagBreathe {
+            0% { transform: rotate(-11deg) scaleY(0.96) translateY(-8px); }
+            100% { transform: rotate(-8.5deg) scaleY(1.05) translateY(10px); }
+        }
+        @keyframes lvClothRipples {
+            0% { background-position: 0 0; }
+            100% { background-position: 260px 0; }
+        }
+
+        /* Dzimšanas dienas apsveikuma josla (Alus Muiža 8. marts / Gust. 11. maijs) */
+        .holiday-bday-banner {
+            background: var(--bg-card);
+            border: 2px solid var(--amber);
+            border-radius: var(--radius-card);
+            padding: 10px 14px;
+            margin: 0 auto 12px auto;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Krītošo elementu, šūpojošo sirsniņu, lecošā zaķa un ripojošā vainaga animācijas */
+        @keyframes mupaFall {
+            0% { transform: translateY(-12vh) rotate(0deg); opacity: 0.95; }
+            100% { transform: translateY(108vh) rotate(360deg); opacity: 0.22; }
+        }
+        @keyframes mupaGentleSwayFall {
+            0% { transform: translate3d(0px, -12vh, 0) rotate(-10deg); opacity: 0.95; }
+            25% { transform: translate3d(18px, 18vh, 0) rotate(12deg); }
+            50% { transform: translate3d(-16px, 48vh, 0) rotate(-10deg); }
+            75% { transform: translate3d(16px, 78vh, 0) rotate(10deg); }
+            100% { transform: translate3d(-8px, 108vh, 0) rotate(-8deg); opacity: 0.25; }
+        }
+        @keyframes mupaCandleFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(1.18, 0.88) rotate(3deg); opacity: 0.82; }
+        }
+        .cake-flame {
+            transform-origin: center bottom;
+            animation: mupaCandleFlicker 0.45s ease-in-out infinite;
+        }
+
+        /* Lieldienu lecošais zaķis (5 paraboliski lēcieni pāri ekrānam) */
+        @keyframes mupaBunnyTravelLTR {
+            0% { transform: translateX(-110px) scaleX(1); opacity: 1; }
+            96% { opacity: 1; }
+            100% { transform: translateX(calc(100vw + 110px)) scaleX(1); opacity: 0; }
+        }
+        @keyframes mupaBunnyTravelRTL {
+            0% { transform: translateX(calc(100vw + 110px)) scaleX(-1); opacity: 1; }
+            96% { opacity: 1; }
+            100% { transform: translateX(-110px) scaleX(-1); opacity: 0; }
+        }
+        @keyframes mupaBunnyHopArc {
+            0%, 20%, 40%, 60%, 80%, 100% {
+                transform: translateY(0px) scale(1.07, 0.91) rotate(5deg);
+            }
+            8%, 28%, 48%, 68%, 88% {
+                transform: translateY(-64px) scale(0.96, 1.05) rotate(-13deg);
+            }
+            14%, 34%, 54%, 74%, 94% {
+                transform: translateY(-38px) scale(1, 1) rotate(6deg);
+            }
+        }
+
+        /* Līgo ripojošais rudzupuķu vainags pāri ekrānam */
+        @keyframes mupaWreathRollLTR {
+            0% { transform: translateX(-100px) translateY(0px) rotate(0deg); opacity: 1; }
+            25% { transform: translateX(25vw) translateY(-10px) rotate(270deg); }
+            50% { transform: translateX(52vw) translateY(3px) rotate(540deg); }
+            75% { transform: translateX(78vw) translateY(-8px) rotate(810deg); }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(0px) rotate(1080deg); opacity: 0.9; }
+        }
+        @keyframes mupaWreathRollRTL {
+            0% { transform: translateX(calc(100vw + 100px)) translateY(0px) rotate(0deg); opacity: 1; }
+            25% { transform: translateX(75vw) translateY(-10px) rotate(-270deg); }
+            50% { transform: translateX(48vw) translateY(3px) rotate(-540deg); }
+            75% { transform: translateX(22vw) translateY(-8px) rotate(-810deg); }
+            100% { transform: translateX(-100px) translateY(0px) rotate(-1080deg); opacity: 0.9; }
+        }
+
     </style>
 </head>
 <body data-skin="classic" class="login-active">
@@ -2347,6 +2500,9 @@
         <button class="action-btn btn-green" id="login-btn" onclick="login()">Pieslēgties</button>
         <p id="login-status" style="text-align:center; font-weight:bold; margin-top:15px; font-size:14px;"></p>
     </div>
+
+    <!-- DZIMŠANAS DIENAS SVEICIENA JOSLA (8. marts / 11. maijs) -->
+    <div id="holiday-bday-banner" class="holiday-bday-banner hidden"></div>
 
     <!-- 2. SĀKUMEKRĀNS (DASHBOARD) -->
     <div class="card app-screen hidden" id="dashboard-screen">
@@ -2830,6 +2986,25 @@
         </div>
 
         <div class="skin-grid" id="skin-options-container"></div>
+
+        <div id="admin-holiday-preview-box" class="hidden" style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--border-color); text-align:left;">
+            <label for="holiday-preview-select" style="display:block; font-size:12px; font-weight:800; color:var(--text-secondary); margin-bottom:4px;">
+                👑 Svētku efektu kalendārs / tests (redzams tikai vadībai):
+            </label>
+            <select id="holiday-preview-select" onchange="setHolidayPreview(this.value)" style="margin:4px 0 0 0; padding:10px 12px; font-size:13px;">
+                <option value="auto">📅 Automātiski pēc kalendāra</option>
+                <option value="easter">🐣 Lieldienas (cālīši, olas + lecošs zaķis)</option>
+                <option value="latvia">🇱🇻 Valsts svētki (plīvojošs karogs fonā)</option>
+                <option value="ligo">🌿 Līgo / Jāņi (ozollapu + ripojošs rudzupuķu vainags)</option>
+                <option value="valentine">❤️ Valentīndiena (7.–14. febr. sirsniņas)</option>
+                <option value="bday_muiza">🍻 8. marts — Alus Muižas dzimšanas diena</option>
+                <option value="bday_gust">🍸 11. maijs — Gust. dzimšanas diena</option>
+                <option value="xmas">🎄 Ziemassvētki (15.–30. dec.)</option>
+                <option value="ny">🥂 Vecgads / Jaunais gads (31. dec. – 1. janv.)</option>
+                <option value="halloween">🎃 Helovīns (28.–31. okt.)</option>
+                <option value="none">🚫 Izslēgt efektus (šai sesijai)</option>
+            </select>
+        </div>
     </div>
 </div>
 
@@ -3221,6 +3396,9 @@
 
     function openSkinPicker() {
         renderSkinOptions();
+        const isAdmin = adminNames.includes(currentUser);
+        const previewBox = document.getElementById('admin-holiday-preview-box');
+        if (previewBox) previewBox.classList.toggle('hidden', !isAdmin);
         document.getElementById('skin-picker-modal').style.display = 'flex';
     }
 
@@ -3362,6 +3540,11 @@
         document.getElementById('bottom-nav').classList.toggle('hidden', isLogin || !isModern);
         const swissMast = document.getElementById('swiss-masthead');
         if (swissMast) swissMast.classList.toggle('hidden', isLogin || currentSkin !== 'swiss');
+        const bdayBanner = document.getElementById('holiday-bday-banner');
+        if (bdayBanner) {
+            const hasBday = bdayBanner.getAttribute('data-active') === '1';
+            bdayBanner.classList.toggle('hidden', !hasBday || id !== 'dashboard-screen');
+        }
 
         const navMap = {
             'dashboard-screen': 'dashboard-screen',
@@ -3463,6 +3646,12 @@
 
     function logout() {
         currentUser = "";
+        holidayPreviewOverride = "auto";
+        const holSel = document.getElementById('holiday-preview-select');
+        if (holSel) holSel.value = "auto";
+        const previewBox = document.getElementById('admin-holiday-preview-box');
+        if (previewBox) previewBox.classList.add('hidden');
+        clearHolidayEffects();
         localStorage.removeItem('mupa_user');
         document.getElementById('user-select').selectedIndex = 0;
         document.getElementById('user-pin').value = "";
@@ -3506,6 +3695,14 @@
         document.getElementById('btn-admin').classList.toggle('hidden', !isAdmin);
         document.getElementById('btn-admin-top').classList.toggle('hidden', !isAdmin);
         document.getElementById('bento-admin-tile').classList.toggle('hidden', !isAdmin);
+        const previewBox = document.getElementById('admin-holiday-preview-box');
+        if (previewBox) previewBox.classList.toggle('hidden', !isAdmin);
+        if (!isAdmin && holidayPreviewOverride !== 'auto') {
+            holidayPreviewOverride = 'auto';
+            const sel = document.getElementById('holiday-preview-select');
+            if (sel) sel.value = 'auto';
+            applyHolidayMood();
+        }
 
         if (window.OneSignalDeferred) {
             OneSignalDeferred.push(async function(OneSignal) {
@@ -3524,96 +3721,521 @@
     }
 
     // ==========================================
-    // AUTOMĀTISKAIS SVĒTKU NOSKAŅAS (MOOD) MODULIS
+    // AUTOMĀTISKAIS SVĒTKU NOSKAŅAS (MOOD) MODULIS v2
     // ==========================================
-    function applyHolidayMood() {
-        if (!currentUser) return;
-        const now = new Date();
+    let holidayPreviewOverride = "auto";
+    let holidayActorTimer = null;
+    let holidayActorFlip = false;
+
+    // Automātiskā Rietumu Lieldienu svētdienas formula jebkuram gadam (Meeus/Jones/Butcher)
+    function getEasterSunday(year) {
+        const a = year % 19;
+        const b = Math.floor(year / 100);
+        const c = year % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return new Date(year, month - 1, day);
+    }
+
+    // Aktīvais Lieldienu periods: Lielā Piektdiena (-2 d.) līdz Otrajām Lieldienām (+1 d.)
+    function isEasterWindow(dateObj) {
+        const y = dateObj.getFullYear();
+        const easterSun = getEasterSunday(y);
+        const checkMid = new Date(y, dateObj.getMonth(), dateObj.getDate()).getTime();
+        const fromMs = new Date(y, easterSun.getMonth(), easterSun.getDate() - 2).getTime();
+        const toMs = new Date(y, easterSun.getMonth(), easterSun.getDate() + 1).getTime();
+        return checkMid >= fromMs && checkMid <= toMs;
+    }
+
+    // Vektoru (SVG) svētku ilustrācijas
+    const HOLIDAY_SVGS = {
+        chick: `<svg viewBox="0 0 44 44" width="100%" height="100%"><ellipse cx="22" cy="26" rx="13" ry="12" fill="#facc15"/><circle cx="22" cy="14" r="9.5" fill="#fde047"/><path d="M19,5 Q22,1 25,5" stroke="#eab308" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="18.5" cy="12.5" r="1.5" fill="#1e293b"/><circle cx="25.5" cy="12.5" r="1.5" fill="#1e293b"/><polygon points="22,14 19,17.5 25,17.5" fill="#f97316"/><ellipse cx="10" cy="25" rx="3.5" ry="6" transform="rotate(22 10 25)" fill="#eab308"/><ellipse cx="34" cy="25" rx="3.5" ry="6" transform="rotate(-22 34 25)" fill="#eab308"/><line x1="18" y1="37" x2="16" y2="42" stroke="#f97316" stroke-width="2" stroke-linecap="round"/><line x1="26" y1="37" x2="28" y2="42" stroke="#f97316" stroke-width="2" stroke-linecap="round"/></svg>`,
+
+        egg1: `<svg viewBox="0 0 36 46" width="100%" height="100%"><defs><clipPath id="egc1"><path d="M18,2 C28,2 33,17 33,28 C33,38 26.5,44 18,44 C9.5,44 3,38 3,28 C3,17 8,2 18,2 Z"/></clipPath></defs><g clip-path="url(#egc1)"><rect width="36" height="46" fill="#f43f5e"/><rect y="11" width="36" height="6" fill="#fde047"/><polyline points="0,24 6,19 12,24 18,19 24,24 30,19 36,24" fill="none" stroke="#ffffff" stroke-width="3"/><rect y="31" width="36" height="6" fill="#38bdf8"/><circle cx="9" cy="34" r="1.8" fill="#ffffff"/><circle cx="18" cy="34" r="1.8" fill="#ffffff"/><circle cx="27" cy="34" r="1.8" fill="#ffffff"/></g><path d="M18,2 C28,2 33,17 33,28 C33,38 26.5,44 18,44 C9.5,44 3,38 3,28 C3,17 8,2 18,2 Z" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/></svg>`,
+
+        egg2: `<svg viewBox="0 0 36 46" width="100%" height="100%"><defs><clipPath id="egc2"><path d="M18,2 C28,2 33,17 33,28 C33,38 26.5,44 18,44 C9.5,44 3,38 3,28 C3,17 8,2 18,2 Z"/></clipPath></defs><g clip-path="url(#egc2)"><rect width="36" height="46" fill="#10b981"/><rect y="9" width="36" height="7" fill="#fef08a"/><polyline points="0,23 6,28 12,23 18,28 24,23 30,28 36,23" fill="none" stroke="#f472b6" stroke-width="3.2"/><rect y="33" width="36" height="5" fill="#fef08a"/><circle cx="12" cy="12.5" r="2" fill="#ec4899"/><circle cx="24" cy="12.5" r="2" fill="#ec4899"/></g><path d="M18,2 C28,2 33,17 33,28 C33,38 26.5,44 18,44 C9.5,44 3,38 3,28 C3,17 8,2 18,2 Z" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/></svg>`,
+
+        egg3: `<svg viewBox="0 0 36 46" width="100%" height="100%"><defs><clipPath id="egc3"><path d="M18,2 C28,2 33,17 33,28 C33,38 26.5,44 18,44 C9.5,44 3,38 3,28 C3,17 8,2 18,2 Z"/></clipPath></defs><g clip-path="url(#egc3)"><rect width="36" height="46" fill="#8b5cf6"/><rect y="14" width="36" height="16" fill="#a3e635"/><polyline points="0,22 7,16 14,22 21,16 28,22 35,16" fill="none" stroke="#7c3aed" stroke-width="2.6"/><circle cx="18" cy="8" r="2.3" fill="#fde047"/><circle cx="11" cy="37" r="2.2" fill="#f472b6"/><circle cx="25" cy="37" r="2.2" fill="#fde047"/></g><path d="M18,2 C28,2 33,17 33,28 C33,38 26.5,44 18,44 C9.5,44 3,38 3,28 C3,17 8,2 18,2 Z" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/></svg>`,
+
+        bunny: `<svg viewBox="0 0 96 88" width="100%" height="100%">
+            <!-- Pūkainā aste un pakaļkāja -->
+            <circle cx="16" cy="58" r="8.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+            <ellipse cx="32" cy="69" rx="14" ry="7.5" transform="rotate(-12 32 69)" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+            <!-- Ķermenis -->
+            <ellipse cx="44" cy="54" rx="22" ry="16" transform="rotate(-10 44 54)" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+            <!-- Ausis -->
+            <ellipse cx="55" cy="18" rx="5.5" ry="16" transform="rotate(-24 55 18)" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+            <ellipse cx="55" cy="19" rx="2.8" ry="11" transform="rotate(-24 55 19)" fill="#fda4af"/>
+            <ellipse cx="66" cy="17" rx="5.5" ry="16" transform="rotate(-8 66 17)" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+            <ellipse cx="66" cy="18" rx="2.8" ry="11" transform="rotate(-8 66 18)" fill="#fda4af"/>
+            <!-- Galva -->
+            <circle cx="65" cy="38" r="13.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+            <circle cx="70" cy="35" r="2.3" fill="#0f172a"/>
+            <circle cx="70.8" cy="34.2" r="0.8" fill="#ffffff"/>
+            <ellipse cx="77.5" cy="39" rx="2.4" ry="1.8" fill="#fb7185"/>
+            <circle cx="72" cy="42" r="3" fill="rgba(251,113,133,0.28)"/>
+            <!-- Ūsas -->
+            <line x1="76" y1="39" x2="86" y2="36" stroke="#94a3b8" stroke-width="1.2"/>
+            <line x1="76" y1="41" x2="87" y2="41" stroke="#94a3b8" stroke-width="1.2"/>
+            <!-- Priekškājas ar krāsainu Lieldienu olu -->
+            <ellipse cx="71" cy="54" rx="7" ry="4.5" transform="rotate(15 71 54)" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+            <ellipse cx="78" cy="51" rx="5.5" ry="7.2" transform="rotate(12 78 51)" fill="#f43f5e" stroke="#be123c" stroke-width="1.3"/>
+            <line x1="73" y1="51" x2="83" y2="51" stroke="#fde047" stroke-width="2.2"/>
+            <ellipse cx="59" cy="68" rx="9" ry="4.8" transform="rotate(18 59 68)" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+        </svg>`,
+
+        oakWreath: `<svg viewBox="0 0 72 72" width="100%" height="100%">
+            <circle cx="36" cy="36" r="22" fill="none" stroke="#3f6212" stroke-width="7"/>
+            <circle cx="36" cy="36" r="22" fill="none" stroke="#15803d" stroke-width="4" stroke-dasharray="9 5"/>
+            <!-- Ozollapas apkārt vainagam -->
+            <g fill="#22c55e" stroke="#14532d" stroke-width="1.2">
+                <ellipse cx="36" cy="12" rx="9" ry="5" transform="rotate(15 36 12)"/>
+                <ellipse cx="53" cy="19" rx="9" ry="5" transform="rotate(55 53 19)"/>
+                <ellipse cx="60" cy="36" rx="9" ry="5" transform="rotate(95 60 36)"/>
+                <ellipse cx="53" cy="53" rx="9" ry="5" transform="rotate(140 53 53)"/>
+                <ellipse cx="36" cy="60" rx="9" ry="5" transform="rotate(190 36 60)"/>
+                <ellipse cx="19" cy="53" rx="9" ry="5" transform="rotate(235 19 53)"/>
+                <ellipse cx="12" cy="36" rx="9" ry="5" transform="rotate(280 12 36)"/>
+                <ellipse cx="19" cy="19" rx="9" ry="5" transform="rotate(325 19 19)"/>
+            </g>
+            <g fill="#16a34a" stroke="#14532d" stroke-width="1.1">
+                <ellipse cx="45" cy="14" rx="7.5" ry="4.2" transform="rotate(35 45 14)"/>
+                <ellipse cx="58" cy="27" rx="7.5" ry="4.2" transform="rotate(75 58 27)"/>
+                <ellipse cx="58" cy="45" rx="7.5" ry="4.2" transform="rotate(120 58 45)"/>
+                <ellipse cx="45" cy="58" rx="7.5" ry="4.2" transform="rotate(165 45 58)"/>
+                <ellipse cx="27" cy="58" rx="7.5" ry="4.2" transform="rotate(210 27 58)"/>
+                <ellipse cx="14" cy="45" rx="7.5" ry="4.2" transform="rotate(255 14 45)"/>
+                <ellipse cx="14" cy="27" rx="7.5" ry="4.2" transform="rotate(300 14 27)"/>
+                <ellipse cx="27" cy="14" rx="7.5" ry="4.2" transform="rotate(345 27 14)"/>
+            </g>
+            <!-- Ozolzīles -->
+            <g>
+                <ellipse cx="36" cy="13" rx="3" ry="4" fill="#b45309"/><path d="M32.5,11.5 Q36,9 39.5,11.5" stroke="#78350f" stroke-width="2.4" fill="none"/>
+                <ellipse cx="59" cy="36" rx="4" ry="3" fill="#b45309"/><path d="M60.5,32.5 Q63,36 60.5,39.5" stroke="#78350f" stroke-width="2.4" fill="none"/>
+                <ellipse cx="36" cy="59" rx="3" ry="4" fill="#b45309"/><path d="M32.5,60.5 Q36,63 39.5,60.5" stroke="#78350f" stroke-width="2.4" fill="none"/>
+                <ellipse cx="13" cy="36" rx="4" ry="3" fill="#b45309"/><path d="M11.5,32.5 Q9,36 11.5,39.5" stroke="#78350f" stroke-width="2.4" fill="none"/>
+            </g>
+        </svg>`,
+
+        cornflowerWreath: `<svg viewBox="0 0 84 84" width="100%" height="100%">
+            <!-- Pīts vārpu un pļavas zāļu pamats -->
+            <circle cx="42" cy="42" r="26" fill="none" stroke="#ca8a04" stroke-width="7"/>
+            <circle cx="42" cy="42" r="26" fill="none" stroke="#65a30d" stroke-width="4" stroke-dasharray="7 6"/>
+            <circle cx="42" cy="42" r="29" fill="none" stroke="#fde047" stroke-width="1.6" stroke-dasharray="4 8"/>
+            <!-- Zaļās lapiņas -->
+            <g fill="#4d7c0f">
+                <ellipse cx="42" cy="13" rx="6" ry="2.6" transform="rotate(25 42 13)"/>
+                <ellipse cx="63" cy="21" rx="6" ry="2.6" transform="rotate(65 63 21)"/>
+                <ellipse cx="71" cy="42" rx="6" ry="2.6" transform="rotate(115 71 42)"/>
+                <ellipse cx="63" cy="63" rx="6" ry="2.6" transform="rotate(155 63 63)"/>
+                <ellipse cx="42" cy="71" rx="6" ry="2.6" transform="rotate(205 42 71)"/>
+                <ellipse cx="21" cy="63" rx="6" ry="2.6" transform="rotate(245 21 63)"/>
+                <ellipse cx="13" cy="42" rx="6" ry="2.6" transform="rotate(295 13 42)"/>
+                <ellipse cx="21" cy="21" rx="6" ry="2.6" transform="rotate(335 21 21)"/>
+            </g>
+            <!-- 8 koši zilas rudzupuķes -->
+            <g>
+                <g transform="translate(42,15)"><circle r="6.5" fill="#1d4ed8"/><circle r="4.8" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="2.2 1.8"/><circle r="2" fill="#1e1b4b"/></g>
+                <g transform="translate(61,23)"><circle r="6.2" fill="#2563eb"/><circle r="4.6" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-dasharray="2.2 1.8"/><circle r="1.9" fill="#1e1b4b"/></g>
+                <g transform="translate(69,42)"><circle r="6.5" fill="#1d4ed8"/><circle r="4.8" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="2.2 1.8"/><circle r="2" fill="#1e1b4b"/></g>
+                <g transform="translate(61,61)"><circle r="6.2" fill="#2563eb"/><circle r="4.6" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-dasharray="2.2 1.8"/><circle r="1.9" fill="#1e1b4b"/></g>
+                <g transform="translate(42,69)"><circle r="6.5" fill="#1d4ed8"/><circle r="4.8" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="2.2 1.8"/><circle r="2" fill="#1e1b4b"/></g>
+                <g transform="translate(23,61)"><circle r="6.2" fill="#2563eb"/><circle r="4.6" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-dasharray="2.2 1.8"/><circle r="1.9" fill="#1e1b4b"/></g>
+                <g transform="translate(15,42)"><circle r="6.5" fill="#1d4ed8"/><circle r="4.8" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="2.2 1.8"/><circle r="2" fill="#1e1b4b"/></g>
+                <g transform="translate(23,23)"><circle r="6.2" fill="#2563eb"/><circle r="4.6" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-dasharray="2.2 1.8"/><circle r="1.9" fill="#1e1b4b"/></g>
+            </g>
+            <!-- Baltas pīpenes akcentam -->
+            <g>
+                <circle cx="52" cy="17" r="3.2" fill="#ffffff"/><circle cx="52" cy="17" r="1.3" fill="#facc15"/>
+                <circle cx="67" cy="52" r="3.2" fill="#ffffff"/><circle cx="67" cy="52" r="1.3" fill="#facc15"/>
+                <circle cx="32" cy="67" r="3.2" fill="#ffffff"/><circle cx="32" cy="67" r="1.3" fill="#facc15"/>
+                <circle cx="17" cy="32" r="3.2" fill="#ffffff"/><circle cx="17" cy="32" r="1.3" fill="#facc15"/>
+            </g>
+        </svg>`,
+
+        cakeMuiza: `<svg viewBox="0 0 48 48" width="100%" height="100%">
+            <!-- Paplāte -->
+            <rect x="4" y="41" width="40" height="3.5" rx="1.8" fill="#cbd5e1"/>
+            <!-- Apakšējais šokolādes/iesala stāvs -->
+            <rect x="7" y="28" width="34" height="13" rx="3" fill="#92400e"/>
+            <path d="M7,31 Q11,35 15,31 T23,31 T31,31 T41,31 L41,28 L7,28 Z" fill="#fef3c7"/>
+            <!-- Augšējais dzintara stāvs -->
+            <rect x="12" y="18" width="24" height="11" rx="2.5" fill="#d97706"/>
+            <path d="M12,21 Q16,24.5 20,21 T28,21 T36,21 L36,18 L12,18 Z" fill="#fffbeb"/>
+            <!-- 3 svecītes -->
+            <rect x="16.5" y="10" width="2.8" height="8" rx="1" fill="#60a5fa"/>
+            <rect x="22.6" y="9" width="2.8" height="9" rx="1" fill="#f43f5e"/>
+            <rect x="28.7" y="10" width="2.8" height="8" rx="1" fill="#34d399"/>
+            <!-- Mirgojošas liesmiņas -->
+            <path class="cake-flame" d="M17.9,3.5 C19.8,6 19.8,8.8 17.9,9.5 C16,8.8 16,6 17.9,3.5 Z" fill="#fbbf24"/>
+            <path class="cake-flame" d="M24,2.5 C26,5.2 26,8 24,8.8 C22,8 22,5.2 24,2.5 Z" fill="#f97316"/>
+            <path class="cake-flame" d="M30.1,3.5 C32,6 32,8.8 30.1,9.5 C28.2,8.8 28.2,6 30.1,3.5 Z" fill="#fbbf24"/>
+        </svg>`,
+
+        cakeGust: `<svg viewBox="0 0 48 48" width="100%" height="100%">
+            <rect x="4" y="41" width="40" height="3.5" rx="1.8" fill="#cbd5e1"/>
+            <!-- Apakšējais stāvs -->
+            <rect x="7" y="28" width="34" height="13" rx="3" fill="#15803d"/>
+            <path d="M7,31 Q11,35 15,31 T23,31 T31,31 T41,31 L41,28 L7,28 Z" fill="#fdf2f8"/>
+            <!-- Augšējais ogu/krēma stāvs -->
+            <rect x="12" y="18" width="24" height="11" rx="2.5" fill="#ec4899"/>
+            <path d="M12,21 Q16,24.5 20,21 T28,21 T36,21 L36,18 L12,18 Z" fill="#ffffff"/>
+            <!-- 3 svecītes -->
+            <rect x="16.5" y="10" width="2.8" height="8" rx="1" fill="#facc15"/>
+            <rect x="22.6" y="9" width="2.8" height="9" rx="1" fill="#38bdf8"/>
+            <rect x="28.7" y="10" width="2.8" height="8" rx="1" fill="#facc15"/>
+            <!-- Mirgojošas liesmiņas -->
+            <path class="cake-flame" d="M17.9,3.5 C19.8,6 19.8,8.8 17.9,9.5 C16,8.8 16,6 17.9,3.5 Z" fill="#fde047"/>
+            <path class="cake-flame" d="M24,2.5 C26,5.2 26,8 24,8.8 C22,8 22,5.2 24,2.5 Z" fill="#fb923c"/>
+            <path class="cake-flame" d="M30.1,3.5 C32,6 32,8.8 30.1,9.5 C28.2,8.8 28.2,6 30.1,3.5 Z" fill="#fde047"/>
+        </svg>`
+    };
+
+    function clearHolidayEffects() {
+        if (holidayActorTimer) {
+            clearInterval(holidayActorTimer);
+            holidayActorTimer = null;
+        }
+        const pCont = document.getElementById('holiday-particles');
+        if (pCont) pCont.remove();
+        const bgStage = document.getElementById('holiday-bg-stage');
+        if (bgStage) bgStage.remove();
+        document.body.classList.remove('lv-flag-active');
+        const bdayBanner = document.getElementById('holiday-bday-banner');
+        if (bdayBanner) {
+            bdayBanner.setAttribute('data-active', '0');
+            bdayBanner.classList.add('hidden');
+            bdayBanner.innerHTML = '';
+        }
+        const ribbon = document.getElementById('holiday-ribbon');
+        if (ribbon) ribbon.remove();
+    }
+
+    function setHolidayPreview(mode) {
+        if (!adminNames.includes(currentUser)) {
+            holidayPreviewOverride = 'auto';
+            return;
+        }
+        holidayPreviewOverride = mode || 'auto';
+        if (currentUser) {
+            applyHolidayMood();
+        }
+    }
+
+    function detectHolidayKey(now) {
+        if (adminNames.includes(currentUser) && holidayPreviewOverride && holidayPreviewOverride !== 'auto') {
+            return holidayPreviewOverride === 'none' ? '' : holidayPreviewOverride;
+        }
         const m = now.getMonth() + 1;
         const d = now.getDate();
+
+        // 1) Bāru dzimšanas dienas (precīzā dienā vienmēr prioritāte!)
+        if (m === 3 && d === 8) return 'bday_muiza';
+        if (m === 5 && d === 11) return 'bday_gust';
+
+        // 2) Valsts svētki (4. maijs un 11.–18. novembris)
+        if ((m === 11 && d >= 11 && d <= 18) || (m === 5 && d === 4)) return 'latvia';
+
+        // 3) Automātiskās Lieldienas (Lielā Piektdiena līdz Otrajām Lieldienām)
+        if (isEasterWindow(now)) return 'easter';
+
+        // 4) Valentīndiena (7 dienas pirms līdz 14. februārim: 7.–14. febr.)
+        if (m === 2 && d >= 7 && d <= 14) return 'valentine';
+
+        // 5) Līgo un Jāņi (21.–24. jūnijs)
+        if (m === 6 && d >= 21 && d <= 24) return 'ligo';
+
+        // 6) Helovīns (28.–31. oktobris)
+        if (m === 10 && d >= 28 && d <= 31) return 'halloween';
+
+        // 7) Ziemassvētki (15.–30. decembris)
+        if (m === 12 && d >= 15 && d <= 30) return 'xmas';
+
+        // 8) Vecgads un Jaunais gads (31. decembris – 1. janvāris)
+        if ((m === 12 && d === 31) || (m === 1 && d === 1)) return 'ny';
+
+        return '';
+    }
+
+    function renderWavingLatvianFlagBg() {
+        let stage = document.getElementById('holiday-bg-stage');
+        if (stage) stage.remove();
+        stage = document.createElement('div');
+        stage.id = 'holiday-bg-stage';
+
+        // Viļņots bezšuvju Latvijas karogs (2:1:2 proporcijā: 160px karmīnsarkans, 80px balts, 160px karmīnsarkans)
+        const waveSvgUnit = `<svg viewBox="0 0 600 440" preserveAspectRatio="none" style="width:50%; height:100%; flex-shrink:0;">
+            <path d="M0,30 Q150,0 300,30 T600,30 L600,190 Q450,220 300,190 T0,190 Z" fill="#9E1B34"/>
+            <path d="M0,190 Q150,160 300,190 T600,190 L600,270 Q450,300 300,270 T0,270 Z" fill="#FFFFFF"/>
+            <path d="M0,270 Q150,240 300,270 T600,270 L600,430 Q450,460 300,430 T0,430 Z" fill="#9E1B34"/>
+        </svg>`;
+
+        stage.innerHTML = `
+            <div class="lv-waving-flag-wrap">
+                <div class="lv-flag-ribbon-track">
+                    ${waveSvgUnit}
+                    ${waveSvgUnit}
+                </div>
+                <div class="lv-flag-cloth-sheen"></div>
+            </div>`;
+        document.body.appendChild(stage);
+        document.body.classList.add('lv-flag-active');
+    }
+
+    function spawnCrossScreenActor(actorType) {
+        const container = document.getElementById('holiday-particles');
+        if (!container || document.hidden) return;
+
+        const actorWrap = document.createElement('div');
+        const goRTL = holidayActorFlip;
+        holidayActorFlip = !holidayActorFlip;
+
+        if (actorType === 'bunny') {
+            const topVh = 54 + Math.random() * 24;
+            actorWrap.style.cssText = `position:absolute; top:${topVh}vh; left:0; width:78px; height:72px; pointer-events:none; z-index:9999; animation: ${goRTL ? 'mupaBunnyTravelRTL' : 'mupaBunnyTravelLTR'} 6.4s linear forwards;`;
+            const inner = document.createElement('div');
+            inner.style.cssText = `width:100%; height:100%; animation: mupaBunnyHopArc 6.4s ease-in-out forwards; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.22));`;
+            inner.innerHTML = HOLIDAY_SVGS.bunny;
+            actorWrap.appendChild(inner);
+            container.appendChild(actorWrap);
+            setTimeout(() => { if (actorWrap.parentNode) actorWrap.remove(); }, 6600);
+        } else if (actorType === 'cornflower_wreath') {
+            const topVh = 58 + Math.random() * 22;
+            actorWrap.style.cssText = `position:absolute; top:${topVh}vh; left:0; width:74px; height:74px; pointer-events:none; z-index:9999; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25)); animation: ${goRTL ? 'mupaWreathRollRTL' : 'mupaWreathRollLTR'} 6.8s linear forwards;`;
+            actorWrap.innerHTML = HOLIDAY_SVGS.cornflowerWreath;
+            container.appendChild(actorWrap);
+            setTimeout(() => { if (actorWrap.parentNode) actorWrap.remove(); }, 7000);
+        }
+    }
+
+    function applyHolidayMood() {
+        if (!currentUser) return;
+        clearHolidayEffects();
+
+        const now = new Date();
         const welcomeEl = document.getElementById('welcome-text');
         const welcomeClassicEl = document.getElementById('welcome-text-classic');
         const dashCard = document.getElementById('dashboard-screen');
+        const bdayBanner = document.getElementById('holiday-bday-banner');
         if (!dashCard) return;
 
+        const key = detectHolidayKey(now);
         let badgeHtml = "";
         let topBorder = "";
-        let particles = [];
+        let particleConfig = null;
+        let bdayText = "";
 
-        if ((m === 11 && d >= 11 && d <= 18) || (m === 5 && d === 4)) {
+        if (key === 'latvia') {
             badgeHtml = ` <svg width="26" height="16" viewBox="0 0 26 16" style="vertical-align:middle; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,0.3); margin-left:6px;"><rect width="26" height="16" fill="#9E1B34"/><rect y="6" width="26" height="4" fill="#FFFFFF"/></svg>`;
             topBorder = "linear-gradient(90deg, #9E1B34 0%, #9E1B34 38%, #ffffff 38%, #ffffff 62%, #9E1B34 62%, #9E1B34 100%)";
+            renderWavingLatvianFlagBg();
         }
-        else if (m === 12 && d >= 15 && d <= 30) {
+        else if (key === 'easter') {
+            badgeHtml = " 🐣🌷";
+            topBorder = "linear-gradient(90deg, #facc15, #4ade80, #f472b6, #38bdf8)";
+            particleConfig = {
+                count: 15,
+                anim: "mupaGentleSwayFall",
+                actor: "bunny",
+                actorIntervalMs: 12500,
+                items: [
+                    { type: "emoji", val: "🐥", min: 17, max: 24 },
+                    { type: "emoji", val: "🐤", min: 16, max: 23 },
+                    { type: "svg", val: HOLIDAY_SVGS.chick, min: 24, max: 32 },
+                    { type: "emoji", val: "🐥", min: 17, max: 24 },
+                    { type: "svg", val: HOLIDAY_SVGS.egg1, min: 22, max: 29 },
+                    { type: "emoji", val: "🐤", min: 16, max: 22 },
+                    { type: "svg", val: HOLIDAY_SVGS.chick, min: 24, max: 31 },
+                    { type: "svg", val: HOLIDAY_SVGS.egg2, min: 22, max: 29 },
+                    { type: "emoji", val: "🐥", min: 17, max: 24 },
+                    { type: "svg", val: HOLIDAY_SVGS.egg3, min: 22, max: 29 }
+                ]
+            };
+        }
+        else if (key === 'ligo') {
+            badgeHtml = " 🌿🔥";
+            topBorder = "linear-gradient(90deg, #15803d, #eab308, #ea580c)";
+            particleConfig = {
+                count: 12,
+                anim: "mupaFall",
+                actor: "cornflower_wreath",
+                actorIntervalMs: 13500,
+                items: [
+                    { type: "svg", val: HOLIDAY_SVGS.oakWreath, min: 38, max: 52 },
+                    { type: "svg", val: HOLIDAY_SVGS.oakWreath, min: 42, max: 56 },
+                    { type: "emoji", val: "🌿", min: 18, max: 24 },
+                    { type: "svg", val: HOLIDAY_SVGS.oakWreath, min: 36, max: 48 },
+                    { type: "emoji", val: "🔥", min: 16, max: 22 }
+                ]
+            };
+        }
+        else if (key === 'valentine') {
+            badgeHtml = " ❤️💘";
+            topBorder = "linear-gradient(90deg, #be123c, #f43f5e, #fb7185, #be123c)";
+            particleConfig = {
+                count: 16,
+                anim: "mupaGentleSwayFall",
+                items: [
+                    { type: "emoji", val: "❤️", min: 15, max: 25 },
+                    { type: "emoji", val: "💖", min: 16, max: 24 },
+                    { type: "emoji", val: "💕", min: 15, max: 23 },
+                    { type: "emoji", val: "💘", min: 16, max: 25 },
+                    { type: "emoji", val: "💗", min: 14, max: 22 }
+                ]
+            };
+        }
+        else if (key === 'bday_muiza') {
+            badgeHtml = " 🎂🍻";
+            topBorder = "linear-gradient(90deg, #b45309, #fbbf24, #ea580c, #fbbf24)";
+            bdayText = "🎂 Daudz laimes dzimšanas dienā, Alus Muiža! 🍻";
+            particleConfig = {
+                count: 14,
+                anim: "mupaGentleSwayFall",
+                items: [
+                    { type: "svg", val: HOLIDAY_SVGS.cakeMuiza, min: 32, max: 44 },
+                    { type: "emoji", val: "🍻", min: 18, max: 26 },
+                    { type: "svg", val: HOLIDAY_SVGS.cakeMuiza, min: 30, max: 42 },
+                    { type: "emoji", val: "🎉", min: 16, max: 23 },
+                    { type: "emoji", val: "✨", min: 15, max: 21 }
+                ]
+            };
+        }
+        else if (key === 'bday_gust') {
+            badgeHtml = " 🎂🍸";
+            topBorder = "linear-gradient(90deg, #15803d, #4ade80, #eab308, #15803d)";
+            bdayText = "🎂 Daudz laimes dzimšanas dienā, Gust.! 🍸";
+            particleConfig = {
+                count: 14,
+                anim: "mupaGentleSwayFall",
+                items: [
+                    { type: "svg", val: HOLIDAY_SVGS.cakeGust, min: 32, max: 44 },
+                    { type: "emoji", val: "🍸", min: 18, max: 25 },
+                    { type: "svg", val: HOLIDAY_SVGS.cakeGust, min: 30, max: 42 },
+                    { type: "emoji", val: "🥂", min: 17, max: 24 },
+                    { type: "emoji", val: "✨", min: 15, max: 22 }
+                ]
+            };
+        }
+        else if (key === 'xmas') {
             badgeHtml = " 🎄";
             topBorder = "linear-gradient(90deg, #2f855a, #c53030, #2f855a)";
-            particles = ["❄️", "❅", "❆"];
+            particleConfig = {
+                count: 14,
+                anim: "mupaFall",
+                items: [
+                    { type: "emoji", val: "❄️", min: 14, max: 24 },
+                    { type: "emoji", val: "❅", min: 14, max: 24 },
+                    { type: "emoji", val: "❆", min: 14, max: 24 }
+                ]
+            };
         }
-        else if ((m === 12 && d === 31) || (m === 1 && d === 1)) {
+        else if (key === 'ny') {
             badgeHtml = " 🥂✨";
             topBorder = "linear-gradient(90deg, #d69e2e, #ecc94b, #d69e2e)";
-            particles = ["✨", "🎉", "⭐"];
+            particleConfig = {
+                count: 15,
+                anim: "mupaFall",
+                items: [
+                    { type: "emoji", val: "✨", min: 15, max: 24 },
+                    { type: "emoji", val: "🎉", min: 16, max: 25 },
+                    { type: "emoji", val: "⭐", min: 14, max: 23 }
+                ]
+            };
         }
-        else if (m === 6 && d >= 21 && d <= 24) {
-            badgeHtml = " 🌿🔥";
-            topBorder = "linear-gradient(90deg, #276749, #ecc94b, #dd6b20)";
-        }
-        else if (m === 10 && d >= 28 && d <= 31) {
+        else if (key === 'halloween') {
             badgeHtml = " 🎃";
             topBorder = "linear-gradient(90deg, #dd6b20, #1a202c, #dd6b20)";
-            particles = ["🎃", "🦇", "👻"];
-        }
-        else if (m === 4 && d >= 3 && d <= 6) {
-            badgeHtml = " 🐣🌷";
-            topBorder = "linear-gradient(90deg, #ecc94b, #68d391, #f687b3)";
+            particleConfig = {
+                count: 14,
+                anim: "mupaGentleSwayFall",
+                items: [
+                    { type: "emoji", val: "🎃", min: 16, max: 25 },
+                    { type: "emoji", val: "🦇", min: 16, max: 24 },
+                    { type: "emoji", val: "👻", min: 16, max: 25 }
+                ]
+            };
         }
 
         if (welcomeEl) welcomeEl.innerHTML = "Sveiki, " + currentUser + "!" + badgeHtml;
         if (welcomeClassicEl) welcomeClassicEl.innerHTML = "Sveiki, " + currentUser + "!" + badgeHtml;
 
-        let ribbon = document.getElementById('holiday-ribbon');
-        if (topBorder) {
-            if (!ribbon) {
-                ribbon = document.createElement('div');
-                ribbon.id = 'holiday-ribbon';
-                ribbon.style.cssText = "position:absolute; top:0; left:0; right:0; height:7px; z-index:5;";
+        if (bdayBanner) {
+            if (bdayText) {
+                bdayBanner.innerHTML = bdayText;
+                bdayBanner.setAttribute('data-active', '1');
+                if (activeScreenId === 'dashboard-screen') bdayBanner.classList.remove('hidden');
+            } else {
+                bdayBanner.setAttribute('data-active', '0');
+                bdayBanner.classList.add('hidden');
             }
-            const targetHost = (currentSkin === 'classic') ? dashCard : (document.getElementById('swiss-hero-card') || dashCard);
-            if (ribbon.parentNode !== targetHost) targetHost.prepend(ribbon);
-            ribbon.style.background = topBorder;
-        } else if (ribbon) {
-            ribbon.remove();
         }
 
-        startHolidayParticles(particles);
+        if (topBorder) {
+            const ribbon = document.createElement('div');
+            ribbon.id = 'holiday-ribbon';
+            ribbon.style.cssText = "position:absolute; top:0; left:0; right:0; height:7px; z-index:5;";
+            ribbon.style.background = topBorder;
+            const targetHost = (currentSkin === 'classic') ? dashCard : (document.getElementById('swiss-hero-card') || dashCard);
+            targetHost.prepend(ribbon);
+        }
+
+        if (particleConfig) {
+            startHolidayParticles(particleConfig);
+        }
     }
 
-    function startHolidayParticles(symbols) {
-        let container = document.getElementById('holiday-particles');
-        if (container) container.remove();
-        if (!symbols || symbols.length === 0) return;
+    function startHolidayParticles(cfg) {
+        if (!cfg || !cfg.items || cfg.items.length === 0) return;
 
-        container = document.createElement('div');
+        const container = document.createElement('div');
         container.id = 'holiday-particles';
         container.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9998; overflow:hidden;";
         document.body.appendChild(container);
 
-        if (!document.getElementById('holiday-anim-style')) {
-            const st = document.createElement('style');
-            st.id = 'holiday-anim-style';
-            st.innerHTML = `@keyframes mupaFall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; } 100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; } }`;
-            document.head.appendChild(st);
+        const count = cfg.count || 14;
+        const animName = cfg.anim || 'mupaFall';
+
+        for (let i = 0; i < count; i++) {
+            const spec = cfg.items[i % cfg.items.length];
+            const p = document.createElement('div');
+            const left = 2 + Math.random() * 92;
+            const dur = 7.5 + Math.random() * 8.5;
+            const delay = Math.random() * 7.5;
+            const size = spec.min + Math.random() * (spec.max - spec.min);
+
+            if (spec.type === 'svg') {
+                p.innerHTML = spec.val;
+                p.style.cssText = `position:absolute; top:-65px; left:${left}%; width:${size}px; height:${size}px; animation: ${animName} ${dur}s linear ${delay}s infinite; opacity:0.88; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.16));`;
+            } else {
+                p.innerText = spec.val;
+                p.style.cssText = `position:absolute; top:-45px; left:${left}%; font-size:${size}px; line-height:1; animation: ${animName} ${dur}s linear ${delay}s infinite; opacity:0.82;`;
+            }
+            container.appendChild(p);
         }
 
-        for (let i = 0; i < 14; i++) {
-            const p = document.createElement('div');
-            p.innerText = symbols[i % symbols.length];
-            const left = Math.random() * 100;
-            const dur = 7 + Math.random() * 8;
-            const delay = Math.random() * 7;
-            const size = 14 + Math.random() * 10;
-            p.style.cssText = `position:absolute; top:-30px; left:${left}%; font-size:${size}px; animation: mupaFall ${dur}s linear ${delay}s infinite; opacity:0.75;`;
-            container.appendChild(p);
+        if (cfg.actor) {
+            setTimeout(() => {
+                if (document.getElementById('holiday-particles') === container) {
+                    spawnCrossScreenActor(cfg.actor);
+                }
+            }, 1800);
+            holidayActorTimer = setInterval(() => {
+                if (!document.getElementById('holiday-particles')) {
+                    clearInterval(holidayActorTimer);
+                    holidayActorTimer = null;
+                    return;
+                }
+                spawnCrossScreenActor(cfg.actor);
+            }, cfg.actorIntervalMs || 13000);
         }
     }
 
