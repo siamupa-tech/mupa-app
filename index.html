@@ -3134,7 +3134,7 @@
     // ==========================================
     // 1. TAVI GALVENIE IESTATĪJUMI
     // ==========================================
-    const webAppUrl = "https://script.google.com/macros/s/AKfycbzFmc12b9yvleZBvMJ3cnNjC6DkqQHP5-F0STVcaQM4f_WJ3VRhPhyhhTt7xT3pbXg/exec";
+    const webAppUrl = "https://script.google.com/macros/s/AKfycbwaVGGv65h_9eHmBgVYwbvLoEm-Y9AzttTbtdWeyCO_8iZNTWUuE_2QSff5D_DRz_0/exec";
     
     const BARS = [
         { name: "Gust.", lat: 56.958376, lng: 24.129582, radius: 50 },
@@ -4582,7 +4582,16 @@
                 const pctLeft = budzetsNum > 0 ? Math.min(100, Math.round((atlikumsNum / budzetsNum) * 100)) : 0;
                 
                 let statsHtml = "";
-                if (res.planHours !== undefined) {
+                if (res.daysPerWeek !== undefined) {
+                    const periodInfo = res.periodText ? `${res.periodText}` : `${res.activeWeeks || 0} akt. ned.`;
+                    statsHtml = `
+                    <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-color); font-size: 12.5px; color: var(--text-secondary); line-height: 1.65;">
+                        <strong>📊 Noslodze 6 noslēgtajos mēn. (${periodInfo}):</strong><br>
+                        ⏱️ Žurnālā kopā: <b>${res.actualHours} h</b> (${res.workedDays} darba d. / ${res.activeWeeks} ned.)<br>
+                        📆 Darba d. nedēļā: <b>${res.daysPerWeek} d.</b> &nbsp;|&nbsp; 🕒 Stundas dienā: <b>${res.hoursPerDay} h</b><br>
+                        ⚖️ Vidēji nedēļā: <b>${res.hoursPerWeek} h/ned.</b> &rarr; Koeficients: <b style="background:#c6f6d5; color:#22543d; padding:1px 6px; border-radius:4px;">${res.koeficients}</b>
+                    </div>`;
+                } else if (res.planHours !== undefined) {
                     statsHtml = `
                     <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-color); font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;">
                         <strong>📊 Pēdējo 6 mēnešu noslodze (${res.activeMonths || 0} akt. mēn.):</strong><br>
