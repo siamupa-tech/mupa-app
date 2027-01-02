@@ -4584,12 +4584,17 @@
                 let statsHtml = "";
                 if (res.daysPerWeek !== undefined) {
                     const periodInfo = res.periodText ? `${res.periodText}` : `${res.activeWeeks || 0} akt. ned.`;
+                    const dpwDisp = Number(res.daysPerWeek || 0).toFixed(3);
+                    const hpdDisp = Number(res.hoursPerDay || 0).toFixed(3);
+                    const hpwDisp = Number(res.hoursPerWeek || 0).toFixed(3);
+                    const koefRaw = (res.jumisKoef !== undefined) ? res.jumisKoef : res.koeficients;
+                    const koefDisp = Number(koefRaw || 0).toFixed(3);
                     statsHtml = `
                     <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-color); font-size: 12.5px; color: var(--text-secondary); line-height: 1.65;">
                         <strong>📊 Noslodze 6 noslēgtajos mēn. (${periodInfo}):</strong><br>
                         ⏱️ Žurnālā kopā: <b>${res.actualHours} h</b> (${res.workedDays} darba d. / ${res.activeWeeks} ned.)<br>
-                        📆 Darba d. nedēļā: <b>${res.daysPerWeek} d.</b> &nbsp;|&nbsp; 🕒 Stundas dienā: <b>${res.hoursPerDay} h</b><br>
-                        ⚖️ Vidēji nedēļā: <b>${res.hoursPerWeek} h/ned.</b> &rarr; Koeficients: <b style="background:#c6f6d5; color:#22543d; padding:1px 6px; border-radius:4px;">${res.koeficients}</b>
+                        📆 Darbadienas nedēļā: <b>${dpwDisp}</b> &nbsp;|&nbsp; 🕒 Stundas dienā: <b>${hpdDisp}</b><br>
+                        ⚖️ Stundas nedēļā: <b>${hpwDisp} h</b> &rarr; Noslodzes koef.: <b style="background:#c6f6d5; color:#22543d; padding:1px 6px; border-radius:4px;">${koefDisp}</b>
                     </div>`;
                 } else if (res.planHours !== undefined) {
                     statsHtml = `
